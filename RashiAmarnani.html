@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rashi Amarnani — Actuarial Science</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root{
+    --navy:#1B2A45;
+    --navy-soft:#3C4A63;
+    --ink:#2A3444;
+    --muted:#647089;
+    --paper:#FAFAF7;
+    --panel:#FFFFFF;
+    --line:#E4E6EA;
+    --teal:#2E8B84;
+    --teal-soft:#E4F1EF;
+    --teal-deep:#1F6B65;
+    --radius:2px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+
+  a{color:var(--teal-deep);}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
+
+  @media (prefers-reduced-motion: no-preference){
+    .reveal{opacity:0; transform:translateY(14px); animation:rise .7s ease forwards;}
+    .reveal.d1{animation-delay:.08s;}
+    .reveal.d2{animation-delay:.16s;}
+    .reveal.d3{animation-delay:.24s;}
+    @keyframes rise{to{opacity:1; transform:translateY(0);}}
+  }
+
+  .wrap{max-width:920px; margin:0 auto; padding:0 32px;}
+
+  /* ===== HEADER ===== */
+  header.hero{
+    position:relative;
+    padding:76px 0 46px;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+    background:
+      linear-gradient(180deg, #fff 0%, var(--paper) 100%);
+  }
+  .curve-field{
+    position:absolute; inset:0; z-index:0; opacity:.55;
+    pointer-events:none;
+  }
+  .hero-inner{position:relative; z-index:1;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--teal-deep);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px; height:1px; background:var(--teal-deep);
+    display:inline-block;
+  }
+
+  .name{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(40px, 6vw, 62px);
+    line-height:1.02;
+    letter-spacing:-.01em;
+    color:var(--navy);
+    margin:0 0 10px;
+  }
+  .title-line{
+    font-size:17px;
+    color:var(--navy-soft);
+    font-weight:500;
+    margin:0 0 30px;
+    max-width:52ch;
+  }
+  .title-line em{
+    font-style:normal; color:var(--teal-deep);
+  }
+
+  .contact-row{
+    display:flex; flex-wrap:wrap; gap:10px 14px;
+    margin-top:6px;
+  }
+  .contact-chip{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:14px;
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--navy-soft);
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:8px 14px;
+    border-radius:var(--radius);
+    text-decoration:none;
+    transition:border-color .2s ease, color .2s ease, transform .2s ease;
+  }
+  .contact-chip:hover{ border-color:var(--teal); color:var(--teal-deep); transform:translateY(-1px);}
+  .contact-chip i{color:var(--teal); font-size:13px; width:14px; text-align:center;}
+
+  /* ===== NAV DOTS (side index) ===== */
+  nav.index{
+    position:fixed;
+    right:26px; top:50%; transform:translateY(-50%);
+    z-index:20;
+    display:flex; flex-direction:column; gap:16px;
+  }
+  nav.index a{
+    width:9px; height:9px; border-radius:50%;
+    background:var(--line);
+    border:1px solid var(--line);
+    display:block; position:relative;
+    transition:background .25s, border-color .25s;
+  }
+  nav.index a.active{ background:var(--teal); border-color:var(--teal);}
+  nav.index a span{
+    position:absolute; right:20px; top:50%; transform:translateY(-50%);
+    font-family:'IBM Plex Mono', monospace; font-size:11px;
+    color:var(--navy-soft); white-space:nowrap;
+    opacity:0; pointer-events:none; transition:opacity .2s ease;
+    background:var(--panel); padding:3px 8px; border:1px solid var(--line); border-radius:2px;
+  }
+  nav.index a:hover span{opacity:1;}
+  @media (max-width: 860px){ nav.index{display:none;} }
+
+  /* ===== SECTION SCAFFOLD ===== */
+  section{ padding:56px 0; border-bottom:1px solid var(--line); }
+  section:last-of-type{border-bottom:none;}
+
+  .sec-head{
+    display:flex; align-items:baseline; gap:16px;
+    margin-bottom:30px;
+  }
+  .sec-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; color:var(--teal-deep);
+    background:var(--teal-soft);
+    padding:3px 8px; border-radius:2px;
+    letter-spacing:.05em;
+  }
+  .sec-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:26px;
+    color:var(--navy);
+    margin:0;
+  }
+
+  /* ===== SUMMARY ===== */
+  .summary-text{
+    font-size:18px;
+    color:var(--navy-soft);
+    max-width:66ch;
+    font-weight:400;
+  }
+  .summary-text strong{color:var(--navy); font-weight:600;}
+
+  /* ===== EDUCATION — "table" motif ===== */
+  .ed-table{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    background:var(--panel);
+  }
+  .ed-row{
+    display:grid;
+    grid-template-columns: 1.6fr 2.2fr .6fr .6fr;
+    gap:14px;
+    padding:18px 20px;
+    border-bottom:1px solid var(--line);
+    align-items:center;
+  }
+  .ed-row:last-child{border-bottom:none;}
+  .ed-row.head{
+    background:var(--navy);
+    color:#fff;
+  }
+  .ed-row.head span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; text-transform:uppercase; letter-spacing:.08em;
+    color:#CBD5E1;
+  }
+  .ed-qual{ font-weight:600; color:var(--navy); font-size:15px;}
+  .ed-inst{ color:var(--muted); font-size:14.5px;}
+  .ed-year, .ed-score{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px; color:var(--navy-soft);
+  }
+  .ed-score{color:var(--teal-deep); font-weight:600;}
+  @media (max-width:640px){
+    .ed-row{grid-template-columns:1fr 1fr; row-gap:6px;}
+    .ed-row.head{display:none;}
+    .ed-inst{grid-column:1/3;}
+  }
+
+  /* ===== CERTIFICATIONS ===== */
+  .cert-list{ list-style:none; margin:0; padding:0; display:grid; gap:10px;}
+  .cert-list li{
+    display:flex; align-items:flex-start; gap:12px;
+    font-size:15px; color:var(--navy-soft);
+    padding:12px 16px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-left:3px solid var(--teal);
+    border-radius:0 var(--radius) var(--radius) 0;
+  }
+  .cert-list li i{color:var(--teal); margin-top:4px; font-size:13px;}
+  .cert-list b{color:var(--navy);}
+
+  /* ===== EXPERIENCE / PROJECTS ===== */
+  .exp-item{
+    display:grid;
+    grid-template-columns: 200px 1fr;
+    gap:28px;
+    padding:26px 0;
+    border-top:1px solid var(--line);
+  }
+  .exp-item:first-child{border-top:none; padding-top:0;}
+  .exp-meta{ }
+  .exp-role{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:18.5px;
+    color:var(--navy);
+    margin:0 0 6px;
+    line-height:1.25;
+  }
+  .exp-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--teal-deep);
+    background:var(--teal-soft);
+    display:inline-block;
+    padding:3px 9px;
+    border-radius:2px;
+  }
+  .exp-list{ margin:0; padding-left:18px; color:var(--navy-soft); font-size:15px;}
+  .exp-list li{ margin-bottom:8px;}
+  .exp-list li::marker{color:var(--teal);}
+  @media (max-width:680px){
+    .exp-item{grid-template-columns:1fr; gap:10px;}
+  }
+
+  /* ===== POSITIONS ===== */
+  .pos-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px;
+  }
+  .pos-role{
+    font-family:'Fraunces', serif;
+    font-size:18.5px; font-weight:600; color:var(--navy);
+    margin:0 0 3px;
+  }
+  .pos-org{ font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--muted); margin-bottom:14px; display:block;}
+  .pos-card ul{margin:0; padding-left:18px; color:var(--navy-soft); font-size:15px;}
+  .pos-card li{margin-bottom:8px;}
+  .pos-card li::marker{color:var(--teal);}
+
+  /* ===== SKILLS ===== */
+  .skill-groups{ display:grid; gap:26px; }
+  .skill-group-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; text-transform:uppercase; letter-spacing:.1em;
+    color:var(--muted); margin-bottom:12px; display:block;
+  }
+  .tag-cloud{ display:flex; flex-wrap:wrap; gap:10px; }
+  .tag{
+    font-size:14px;
+    padding:9px 16px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:20px;
+    color:var(--navy-soft);
+    transition:all .2s ease;
+    cursor:default;
+  }
+  .tag:hover{ border-color:var(--teal); color:var(--teal-deep); background:var(--teal-soft); transform:translateY(-2px);}
+  .tag.strong{ border-color:var(--navy); color:var(--navy); font-weight:600;}
+
+  /* ===== FOOTER ===== */
+  footer{
+    padding:40px 0 60px;
+    text-align:center;
+  }
+  footer p{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; color:var(--muted); letter-spacing:.04em;
+  }
+</style>
+</head>
+<body>
+
+<nav class="index" aria-label="Section index">
+  <a href="#summary"><span>Summary</span></a>
+  <a href="#education"><span>Education</span></a>
+  <a href="#certifications"><span>Certifications</span></a>
+  <a href="#experience"><span>Experience</span></a>
+  <a href="#positions"><span>Positions</span></a>
+  <a href="#skills"><span>Skills</span></a>
+</nav>
+
+<header class="hero">
+  <div class="curve-field" aria-hidden="true">
+    <svg width="100%" height="100%" viewBox="0 0 920 320" preserveAspectRatio="none" style="position:absolute; inset:0;">
+      <polyline points="0,260 80,255 160,235 240,240 320,190 400,205 480,150 560,165 640,105 720,120 800,70 920,85"
+        fill="none" stroke="#2E8B84" stroke-width="1.4" opacity="0.35"/>
+      <polyline points="0,300 80,296 160,288 240,292 320,270 400,278 480,250 560,258 640,225 720,232 800,200 920,208"
+        fill="none" stroke="#1B2A45" stroke-width="1" opacity="0.16"/>
+    </svg>
+  </div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow reveal">B.Sc. Actuarial Science · Amity University</p>
+    <h1 class="name reveal d1">Rashi Amarnani</h1>
+    <p class="title-line reveal d2">Actuarial science student focused on the point where <em>statistical rigor</em> meets <em>machine learning</em> — building risk models that are accurate <em>and</em> explainable.</p>
+    <div class="contact-row reveal d3">
+      <a class="contact-chip" href="mailto:rashiamarnani45@gmail.com"><i class="fa-solid fa-envelope"></i>rashiamarnani45@gmail.com</a>
+      <span class="contact-chip"><i class="fa-solid fa-phone"></i>+91 63984 10664</span>
+      <span class="contact-chip"><i class="fa-solid fa-location-dot"></i>Noida, Uttar Pradesh</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="summary">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">Summary</h2></div>
+    <p class="summary-text">
+      Final-stretch Actuarial Science undergraduate (<strong>8.94 CGPA</strong>) with hands-on experience turning policyholder and market data into
+      underwriting and risk-classification models. Cleared <strong>CB1</strong> and <strong>CB2</strong> with the Institute of Actuaries of India, and spent a summer at
+      <strong>LIC of India</strong> building predictive risk models. Comfortable moving between traditional actuarial statistics and ML techniques
+      (SHAP, LIME, CANN), with a standing interest in where the two disciplines should — and shouldn't — trade places.
+    </p>
+  </section>
+
+  <section id="education">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">Education</h2></div>
+    <div class="ed-table">
+      <div class="ed-row head">
+        <span>Qualification</span><span>Institution</span><span>Year</span><span>Score</span>
+      </div>
+      <div class="ed-row">
+        <div class="ed-qual">B.Sc. (Hons.) Actuarial Science</div>
+        <div class="ed-inst">Amity School of Insurance, Banking &amp; Actuarial Science, Amity University</div>
+        <div class="ed-year">2027</div>
+        <div class="ed-score">8.94</div>
+      </div>
+      <div class="ed-row">
+        <div class="ed-qual">Class XII, ICSE</div>
+        <div class="ed-inst">St. Conrad's Inter College</div>
+        <div class="ed-year">2023</div>
+        <div class="ed-score">82.00</div>
+      </div>
+      <div class="ed-row">
+        <div class="ed-qual">Class X, ICSE</div>
+        <div class="ed-inst">St. Conrad's Inter College</div>
+        <div class="ed-year">2021</div>
+        <div class="ed-score">94.40</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">Certifications &amp; Publications</h2></div>
+    <ul class="cert-list">
+      <li><i class="fa-solid fa-award"></i><span><b>CB2 — Business Economics</b>, Institute of Actuaries of India</span></li>
+      <li><i class="fa-solid fa-award"></i><span><b>CB1 — Business Finance</b>, Institute of Actuaries of India</span></li>
+      <li><i class="fa-solid fa-certificate"></i><span><b>Introduction to Internet of Things</b>, NPTEL</span></li>
+      <li><i class="fa-solid fa-certificate"></i><span><b>Economics of Banking and Finance Markets</b>, NPTEL</span></li>
+    </ul>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">Experience &amp; Projects</h2></div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-role">Traditional Models vs. ML in Insurance</p>
+        <span class="exp-date">July 2026</span>
+      </div>
+      <ul class="exp-list">
+        <li>Ran a systematic comparative study of traditional actuarial and ML models across core insurance functions, synthesizing 60+ studies into a decision framework quantifying accuracy–interpretability trade-offs.</li>
+        <li>Led analysis of hybrid architectures (CANN, constrained boosting) and explainability tools (SHAP, LIME) to balance model precision against regulatory compliance requirements.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-role">Life Insurance Corporation of India</p>
+        <span class="exp-date">July 2025</span>
+      </div>
+      <ul class="exp-list">
+        <li>Developed a predictive model classifying policyholders into risk categories, enabling data-driven underwriting decisions and early identification of high-risk customers across policy portfolios.</li>
+        <li>Built interactive dashboards visualizing customer risk patterns, helping business teams act proactively on retention and fraud prevention.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-role">Robinhood Academy NGO</p>
+        <span class="exp-date">January 2025</span>
+      </div>
+      <ul class="exp-list">
+        <li>Led field-based needs assessments in underserved communities, engaging directly with students to inform and adapt teaching strategies.</li>
+        <li>Evaluated student performance data following educational interventions, surfacing learning gaps and delivering data-driven recommendations to program leadership.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-role">Predictive Analysis — Hypothetical Book Sales</p>
+        <span class="exp-date">July 2024</span>
+      </div>
+      <ul class="exp-list">
+        <li>Built a multiple linear regression model in Python to predict book sales, using one-hot encoding for categorical variables (author, genre, publisher) and normalization for numerical features (price, length).</li>
+        <li>Converted the model's output into actionable, data-driven recommendations for publishing strategy.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="positions">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">Positions of Responsibility</h2></div>
+    <div class="pos-card">
+      <p class="pos-role">Editor, BFSI &amp; Actuarial Science Club</p>
+      <span class="pos-org">ASIBAS · Amity University</span>
+      <ul>
+        <li>Authored articles on actuarial career navigation, including <em>"Navigating Through the Stars: IFoA and IAI Student Membership"</em> and <em>"Guardians of Risk and Finance: The Role of Actuaries."</em></li>
+        <li>Supported content strategy, proofreading, and technical editing to keep publications clear and accurate.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">Skills</h2></div>
+    <div class="skill-groups">
+      <div>
+        <span class="skill-group-label">Technical</span>
+        <div class="tag-cloud">
+          <span class="tag strong">R Programming</span>
+          <span class="tag strong">SQL</span>
+          <span class="tag">Excel</span>
+          <span class="tag">VBA</span>
+        </div>
+      </div>
+      <div>
+        <span class="skill-group-label">Working with</span>
+        <div class="tag-cloud">
+          <span class="tag">SHAP</span>
+          <span class="tag">LIME</span>
+          <span class="tag">Regression Modeling</span>
+          <span class="tag">Risk Classification</span>
+        </div>
+      </div>
+      <div>
+        <span class="skill-group-label">Soft Skills</span>
+        <div class="tag-cloud">
+          <span class="tag">Communication</span>
+          <span class="tag">Teamwork</span>
+          <span class="tag">Adaptability</span>
+          <span class="tag">Leadership</span>
+          <span class="tag">Creativity</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>RASHI AMARNANI &middot; ACTUARIAL SCIENCE &middot; AMITY UNIVERSITY UTTAR PRADESH</p>
+</footer>
+
+<script>
+  // Active-state tracking for the side index
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav.index a');
+
+  const setActive = () => {
+    let current = sections[0]?.id;
+    const scrollPos = window.scrollY + window.innerHeight * 0.35;
+    sections.forEach(sec => {
+      if (sec.offsetTop <= scrollPos) current = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  };
+
+  window.addEventListener('scroll', setActive, { passive: true });
+  setActive();
+</script>
+
+</body>
+</html>
